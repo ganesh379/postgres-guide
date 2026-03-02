@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PostgreSQL Guide — Complete Reference</title>
+  <meta name="description"
+    content="The ultimate PostgreSQL 18 reference guide — covering data types, queries, indexes, PL/pgSQL, triggers, replication, monitoring, and administration.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="elephant.png">
+  <link rel="stylesheet" href="styles.css">
+  
+ <!--  <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script> -->
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <img class="pg-logo" src="elephant.png" alt="PostgreSQL Elephant Logo" />
+      <div class="header-text">
+        <h1>PostgreSQL Guide</h1>
+        <p>The world's most advanced open source relational database</p>
+        <div class="version-badge">● PostgreSQL 18 — Complete Reference</div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#getting-started" class="active">Getting Started</a>
+      <a href="#pg18-new">PG18 New</a>
+      <a href="https://sqltips.in" target="_blank" rel="noopener noreferrer">SQL Tips <span
+          class="badge-new">NEW</span></a>
+      <!-- <a href="#admin">Admin</a> -->
+	  
+	  <a href="#admin" style="display: inline-flex; align-items: center; gap: 6px;">
+  Admin 👨‍💼
+</a>
+      <!--  <a href="#data-types">Data Types</a>
+      <a href="#data-definition">DDL</a>
+      <a href="#data-manipulation">DML</a>
+      <a href="#queries">Queries</a> -->
+      <a href="#functions">Functions</a>
+      <!-- <a href="#json">JSON</a>
+      <a href="#indexes">Indexes</a>
+      <a href="#concurrency">Concurrency</a>
+      <a href="#partitioning">Partitioning</a> -->
+      <a href="#plpgsql">PL/pgSQL</a>
+      <a href="#triggers">Triggers</a>
+      <!-- <a href="#views">Views</a> -->
+      <a href="#streaming-replication">Replication</a>
+      <!--  <a href="#maintenance">Maintenance</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#administration">Admin</a> -->
+
+      <!--  <a href="#authentication">🔐 Authentication</a>
+<a href="#roles-privileges">👤 Roles & Privileges</a>
+<a href="#backup-restore">💾 Backup & Recovery</a>
+<a href="#server-config">⚙️ Server Config</a>
+<a href="#extensions">🧩 Extensions</a>
+<a href="#fdw">🔗 Foreign Data (FDW)</a>
+<a href="#advanced-aggregates">📊 Advanced Stats</a> -->
+
+      <a href="#resources">Resources</a>
+
+    </div>
+  </nav>
+
+  <div class="main-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar collapsed">
+   
+      <div class="sidebar-body">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Getting Started</div>
+          <ul class="sidebar-links">
+            <li><a href="#what-is-pg">What is PostgreSQL?</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#psql-basics">psql Basics</a></li>
+            <li><a href="#first-database">First Database</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">PostgreSQL 18</div>
+          <ul class="sidebar-links">
+            <li><a href="#pg18-features">New Features</a></li>
+            <li><a href="#pg18-uuidv7">uuidv7()</a></li>
+            <li><a href="#pg18-generated">Generated Columns</a></li>
+            <li><a href="#pg18-returning">OLD/NEW RETURNING</a></li>
+            <li><a href="#pg18-skipscan">Skip Scan</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Data Types</div>
+          <ul class="sidebar-links">
+            <li><a href="#numeric">All Data Types</a></li>
+            <!-- <li><a href="#string-types">String Types</a></li>
+          <li><a href="#date-time">Date &amp; Time</a></li>
+          <li><a href="#boolean">Boolean</a></li>
+          <li><a href="#arrays">Arrays</a></li>
+          <li><a href="#uuid">UUID</a></li>
+          <li><a href="#enum-types">Enum Types</a></li>
+          <li><a href="#range-types">Range Types</a></li>
+          <li><a href="#composite-types">Composite Types</a></li>
+          <li><a href="#domain-types">Domain Types</a></li> -->
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Data Definition</div>
+          <ul class="sidebar-links">
+            <li><a href="#ddl-tables">Tables &amp; Columns</a></li>
+            <li><a href="#ddl-constraints">Constraints</a></li>
+            <li><a href="#ddl-identity">Identity Columns</a></li>
+            <li><a href="#ddl-sequences">Sequences</a></li>
+            <li><a href="#ddl-inheritance">Inheritance</a></li>
+            <li><a href="#ddl-schemas">Schemas</a></li>
+            <li><a href="#ddl-rls">Row-Level Security</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Data Manipulation</div>
+          <ul class="sidebar-links">
+            <li><a href="#dml-insert">INSERT</a></li>
+            <li><a href="#dml-update">UPDATE</a></li>
+            <li><a href="#dml-delete">DELETE</a></li>
+            <li><a href="#dml-upsert">UPSERT (ON CONFLICT)</a></li>
+            <li><a href="#dml-merge">MERGE</a></li>
+            <li><a href="#dml-copy">COPY (Bulk Load)</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Queries</div>
+          <ul class="sidebar-links">
+            <li><a href="#select">SELECT</a></li>
+            <li><a href="#joins">JOINs</a></li>
+            <!-- <li><a href="#aggregates">Aggregates</a></li> -->
+            <li><a href="#subqueries">Subqueries</a></li>
+            <li><a href="#cte">CTEs</a></li>
+            <li><a href="#window">Window Functions</a></li>
+            <li><a href="#lateral">LATERAL Joins</a></li>
+            <li><a href="#set-ops">UNION / INTERSECT / EXCEPT</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Functions</div>
+          <ul class="sidebar-links">
+            <li><a href="#string-fns">String Functions</a></li>
+            <li><a href="#math-fns">Math Functions</a></li>
+            <li><a href="#json-fns">JSON Functions</a></li>
+            <li><a href="#date-fns">Date Functions</a></li>
+            <li><a href="#conditional-fns">Conditional Expressions</a></li>
+            <li><a href="#array-fns">Array Functions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Indexes</div>
+          <ul class="sidebar-links">
+            <li><a href="#index-types">Index Types</a></li>
+            <li><a href="#index-ops">Creating Indexes</a></li>
+            <li><a href="#index-covering">Covering Indexes</a></li>
+            <li><a href="#index-partial">Partial Indexes</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Full Text Search</div>
+          <ul class="sidebar-links">
+            <li><a href="#fts-basics">tsvector &amp; tsquery</a></li>
+            <li><a href="#fts-index">Indexing FTS</a></li>
+            <li><a href="#fts-ranking">Ranking Results</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Concurrency</div>
+          <ul class="sidebar-links">
+            <li><a href="#transactions">Transactions &amp; ACID</a></li>
+            <li><a href="#isolation">Isolation Levels</a></li>
+            <li><a href="#locking">Explicit Locking</a></li>
+            <li><a href="#mvcc">MVCC</a></li>
+            <li><a href="#advisory-locks">Advisory Locks</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Partitioning</div>
+          <ul class="sidebar-links">
+            <li><a href="#partition-range">Range Partitioning</a></li>
+            <li><a href="#partition-list">List Partitioning</a></li>
+            <li><a href="#partition-hash">Hash Partitioning</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">PL/pgSQL</div>
+          <ul class="sidebar-links">
+            <li><a href="#plpgsql-functions">Functions</a></li>
+            <li><a href="#plpgsql-procedures">Procedures</a></li>
+            <li><a href="#plpgsql-control">Control Flow</a></li>
+            <li><a href="#plpgsql-cursors">Cursors</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Triggers</div>
+          <ul class="sidebar-links">
+            <li><a href="#trigger-basics">Row-Level Triggers</a></li>
+            <li><a href="#trigger-statement">Statement Triggers</a></li>
+            <li><a href="#trigger-instead">INSTEAD OF Triggers</a></li>
+            <li><a href="#trigger-event">Event Triggers</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Views</div>
+          <ul class="sidebar-links">
+            <li><a href="#views-basic">Simple Views</a></li>
+            <li><a href="#views-materialized">Materialized Views</a></li>
+            <li><a href="#views-updatable">Updatable Views</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Replication</div>
+          <ul class="sidebar-links">
+            <li><a href="#streaming-replication">Streaming Replication</a></li>
+            <li><a href="#logical-replication">Logical Replication</a></li>
+            <li><a href="#wal-pitr">Write-Ahead Log</a></li>
+            <li><a href="#pitr">PITR &amp; Backup</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Maintenance</div>
+          <ul class="sidebar-links">
+            <li><a href="#vacuum">VACUUM</a></li>
+            <li><a href="#autovacuum">Autovacuum</a></li>
+            <li><a href="#analyze">ANALYZE &amp; Statistics</a></li>
+            <li><a href="#bloat">Bloat Management</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Monitoring</div>
+          <ul class="sidebar-links">
+            <li><a href="#monitoring-views">pg_stat_activity</a></li>
+            <li><a href="#pg-stat-statements">pg_stat_statements</a></li>
+            <li><a href="#pg-locks">pg_locks</a></li>
+            <li><a href="#monitoring-views">Statistics Views</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Administration</div>
+          <ul class="sidebar-links">
+            <li><a href="#users-roles">Users &amp; Roles</a></li>
+            <li><a href="#backup">Backup &amp; Restore</a></li>
+            <li><a href="#performance">Performance Diagnostics</a></li>
+            <li><a href="#config">Configuration</a></li>
+            <li><a href="#jit">JIT Compilation</a></li>
+            <li><a href="#parallel-query">Parallel Query</a></li>
+            <li><a href="#notify-listen">NOTIFY / LISTEN</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+      <div class="stats-row">
+        <div class="stat-box"><span class="stat-num">35+</span><span class="stat-label">Years Active</span></div>
+        <div class="stat-box"><span class="stat-num">200+</span><span class="stat-label">Data Types</span></div>
+        <div class="stat-box"><span class="stat-num">ACID</span><span class="stat-label">Compliant</span></div>
+        <div class="stat-box"><span class="stat-num">PG 18</span><span class="stat-label">Current Release</span></div>
+      </div>
+
+      <!-- ═══ GETTING STARTED ═══ -->
+      <section class="section reveal" id="getting-started">
+        <div class="section-header">
+          <div class="section-icon icon-blue">🐘</div>
+          <h2>Getting Started</h2>
+        </div>
+        <div id="what-is-pg">
+          <p class="prose"><strong>PostgreSQL</strong> (also known as Postgres) is a powerful, open source
+            object-relational database system with over 35 years of active development. It has earned a strong
+            reputation for reliability, feature robustness, and performance. PostgreSQL runs on all major operating
+            systems and has been ACID-compliant since 2001.</p>
+          <div class="card-grid" style="margin-bottom:28px">
+            <div class="card" style="--card-accent: #336791">
+              <div class="card-tag tag-blue">Core</div>
+              <h3>ACID Compliance</h3>
+              <p>Full atomicity, consistency, isolation, and durability for all transactions.</p>
+            </div>
+            <div class="card" style="--card-accent: #00d4aa">
+              <div class="card-tag tag-green">Feature</div>
+              <h3>MVCC</h3>
+              <p>Multi-Version Concurrency Control enables high concurrency without locking.</p>
+            </div>
+            <div class="card" style="--card-accent: #ff6b35">
+              <div class="card-tag tag-orange">Feature</div>
+              <h3>Extensibility</h3>
+              <p>Create custom data types, functions, operators, and index methods.</p>
+            </div>
+            <div class="card" style="--card-accent: #7c3aed">
+              <div class="card-tag tag-purple">Feature</div>
+              <h3>SQL Standard</h3>
+              <p>Highly conformant to the SQL standard with powerful extensions.</p>
+            </div>
+          </div>
+        </div>
+        <div id="installation">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.2rem">
+            Installation</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">bash</span>
+            </div>
+            <pre><span class="cm"># macOS (Homebrew)</span>
+brew install postgresql@18
+brew services start postgresql@18
+
+<span class="cm"># Ubuntu / Debian</span>
+sudo apt install -y postgresql postgresql-contrib
+sudo systemctl start postgresql
+
+<span class="cm"># Windows — download the installer from:</span>
+<span class="cm"># https://www.postgresql.org/download/windows/</span>
+
+<span class="cm"># Verify installation</span>
+psql --version
+<span class="cm"># PostgreSQL 18.x</span></pre>
+          </div>
+        </div>
+        <div id="first-database" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.2rem">
+            Create Your First Database</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- Connect as superuser</span>
+psql -U postgres
+
+<span class="cm">-- Create a database</span>
+<span class="kw">CREATE DATABASE</span> myapp_db;
+
+<span class="cm">-- Create a user with password</span>
+<span class="kw">CREATE USER</span> myapp_user <span class="kw">WITH</span> ENCRYPTED PASSWORD <span class="str">'securepassword'</span>;
+
+<span class="cm">-- Grant privileges</span>
+<span class="kw">GRANT ALL PRIVILEGES ON DATABASE</span> myapp_db <span class="kw">TO</span> myapp_user;
+
+<span class="cm">-- Connect to the database</span>
+<span class="kw">\c</span> myapp_db</pre>
+          </div>
+        </div>
+        <div class="callout callout-tip"><span class="callout-icon">💡</span><span>Use <code
+              class="inline-code">\l</code> to list databases, <code class="inline-code">\dt</code> to list tables, and
+            <code class="inline-code">\d tablename</code> to describe a table in the psql shell.</span></div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ DATA TYPES ═══ -->
+      <section class="section reveal" id="numeric">
+        <div class="section-header">
+          <div class="section-icon icon-green">📦</div>
+          <h2>Data Types</h2>
+        </div>
+        <p class="prose">PostgreSQL supports a rich set of native data types. Choosing the right type improves
+          performance and data integrity.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>SQL Name</th>
+                <th>Storage</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>integer</code></td>
+                <td><code>INT4</code></td>
+                <td>4 bytes</td>
+                <td>Signed 4-byte integer (-2B to 2B)</td>
+              </tr>
+              <tr>
+                <td><code>bigint</code></td>
+                <td><code>INT8</code></td>
+                <td>8 bytes</td>
+                <td>Signed 8-byte integer (±9.2 quintillion)</td>
+              </tr>
+              <tr>
+                <td><code>numeric</code></td>
+                <td><code>DECIMAL</code></td>
+                <td>variable</td>
+                <td>Exact, user-specified precision — ideal for money</td>
+              </tr>
+              <tr>
+                <td><code>double precision</code></td>
+                <td><code>FLOAT8</code></td>
+                <td>8 bytes</td>
+                <td>IEEE 754 double-precision floating point</td>
+              </tr>
+              <tr>
+                <td><code>serial</code></td>
+                <td><code>SERIAL4</code></td>
+                <td>4 bytes</td>
+                <td>Auto-incrementing integer (use GENERATED IDENTITY in PG10+)</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>TEXT</code></td>
+                <td>variable</td>
+                <td>Variable-length character string, unlimited</td>
+              </tr>
+              <tr>
+                <td><code>varchar(n)</code></td>
+                <td><code>CHARACTER VARYING</code></td>
+                <td>variable</td>
+                <td>Variable-length string with limit</td>
+              </tr>
+              <tr>
+                <td><code>boolean</code></td>
+                <td><code>BOOL</code></td>
+                <td>1 byte</td>
+                <td>Logical boolean (TRUE / FALSE)</td>
+              </tr>
+              <tr>
+                <td><code>date</code></td>
+                <td><code>DATE</code></td>
+                <td>4 bytes</td>
+                <td>Calendar date (year, month, day)</td>
+              </tr>
+              <tr>
+                <td><code>timestamp</code></td>
+                <td><code>TIMESTAMP</code></td>
+                <td>8 bytes</td>
+                <td>Date and time without timezone</td>
+              </tr>
+              <tr>
+                <td><code>timestamptz</code></td>
+                <td><code>TIMESTAMPTZ</code></td>
+                <td>8 bytes</td>
+                <td>Date and time with timezone — recommended</td>
+              </tr>
+              <tr>
+                <td><code>uuid</code></td>
+                <td><code>UUID</code></td>
+                <td>16 bytes</td>
+                <td>Universally unique identifier</td>
+              </tr>
+              <tr>
+                <td><code>jsonb</code></td>
+                <td><code>JSONB</code></td>
+                <td>variable</td>
+                <td>Binary JSON — faster querying, supports indexing</td>
+              </tr>
+              <tr>
+                <td><code>array</code></td>
+                <td><code>TYPE[]</code></td>
+                <td>variable</td>
+                <td>Array of any base type</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="arrays">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            Array Example</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE TABLE</span> products (
+  id        <span class="type">SERIAL PRIMARY KEY</span>,
+  name      <span class="type">TEXT NOT NULL</span>,
+  tags      <span class="type">TEXT[]</span>,
+  scores    <span class="type">INTEGER[]</span>
+);
+
+<span class="kw">INSERT INTO</span> products (name, tags, scores) <span class="kw">VALUES</span>
+  (<span class="str">'Widget A'</span>, <span class="str">ARRAY['electronics', 'gadget']</span>, <span class="str">ARRAY[90, 85, 92]</span>);
+
+<span class="cm">-- Query with array operators</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> products
+<span class="kw">WHERE</span> <span class="str">'electronics'</span> = <span class="fn">ANY</span>(tags);
+
+<span class="cm">-- Unnest array into rows</span>
+<span class="kw">SELECT</span> name, <span class="fn">unnest</span>(tags) <span class="kw">AS</span> tag <span class="kw">FROM</span> products;</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ PG18 NEW ═══ -->
+      <section class="section reveal" id="pg18-new">
+        <div class="section-header">
+          <div class="section-icon icon-green">🆕</div>
+          <h2>PostgreSQL 18 — New Features</h2>
+        </div>
+        <p class="prose">PostgreSQL 18 ships with major improvements: <strong>uuidv7()</strong> for timestamp-ordered
+          UUIDs, virtual <strong>generated columns</strong> by default, <strong>OLD/NEW</strong> in RETURNING clauses,
+          <strong>skip-scan</strong> B-tree indexes, <strong>OAuth 2.0</strong> authentication, data checksums enabled
+          by default, and pg_upgrade retaining optimizer statistics.
+        </p>
+        <div class="card-grid" id="pg18-features" style="margin-bottom:24px">
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">PG 18</div>
+            <h3>uuidv7()</h3>
+            <p>Time-ordered UUIDs with embedded millisecond timestamps. Far better index locality than random UUIDv4.
+            </p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">PG 18</div>
+            <h3>Virtual Generated Columns</h3>
+            <p>Generated columns now default to VIRTUAL (computed on read, not stored), saving disk space automatically.
+            </p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">PG 18</div>
+            <h3>OLD/NEW in RETURNING</h3>
+            <p>Access both old and new row values in INSERT, UPDATE, DELETE, and MERGE RETURNING clauses.</p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">PG 18</div>
+            <h3>B-tree Skip Scan</h3>
+            <p>Multicolumn indexes can now be used without a leading column condition — more index reuse.</p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">PG 18</div>
+            <h3>OAuth Authentication</h3>
+            <p>Built-in OAuth 2.0 / OIDC support for modern identity provider integrations.</p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">PG 18</div>
+            <h3>Checksums Default On</h3>
+            <p>Data checksums now enabled by default on new clusters. pg_upgrade retains optimizer statistics.</p>
+          </div>
+        </div>
+        <div id="pg18-uuidv7">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            uuidv7() — Time-Ordered UUIDs</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- UUIDv7 embeds millisecond timestamp in high bits (PG 18+)</span>
+<span class="kw">CREATE TABLE</span> events (
+  id         <span class="type">UUID PRIMARY KEY DEFAULT uuidv7()</span>,
+  event_type <span class="type">TEXT NOT NULL</span>,
+  payload    <span class="type">JSONB</span>
+);
+<span class="cm">-- UUIDs sort chronologically — excellent B-tree locality</span>
+<span class="kw">SELECT</span> <span class="fn">uuidv7</span>();
+<span class="kw">SELECT</span> <span class="fn">uuid_extract_timestamp</span>(<span class="fn">uuidv7</span>());
+<span class="cm">-- UUIDv4 comparison (random, bad B-tree locality)</span>
+<span class="kw">SELECT</span> <span class="fn">gen_random_uuid</span>();</pre>
+          </div>
+        </div>
+        <div id="pg18-generated" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Generated Columns (Virtual Default)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- VIRTUAL (PG18 default): computed on read, no extra storage</span>
+<span class="kw">CREATE TABLE</span> products (
+  price      <span class="type">NUMERIC(10,2)</span>,
+  tax_rate   <span class="type">NUMERIC(4,4) DEFAULT</span> <span class="num">0.18</span>,
+  price_incl <span class="type">NUMERIC(10,2) GENERATED ALWAYS AS</span> (price * (<span class="num">1</span> + tax_rate)) <span class="type">VIRTUAL</span>
+);
+<span class="cm">-- STORED: persisted to disk, can be directly indexed</span>
+<span class="kw">CREATE TABLE</span> contacts (
+  first_name <span class="type">TEXT</span>, last_name <span class="type">TEXT</span>,
+  full_name  <span class="type">TEXT GENERATED ALWAYS AS</span> (first_name || <span class="str">' '</span> || last_name) <span class="type">STORED</span>
+);
+<span class="kw">CREATE INDEX</span> ON contacts(full_name);</pre>
+          </div>
+        </div>
+        <div id="pg18-returning" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            OLD / NEW in RETURNING</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">UPDATE</span> products <span class="kw">SET</span> price = price * <span class="num">1.10</span>
+<span class="kw">WHERE</span> category = <span class="str">'electronics'</span>
+<span class="kw">RETURNING OLD</span>.price <span class="kw">AS</span> old_price, <span class="kw">NEW</span>.price <span class="kw">AS</span> new_price, <span class="kw">NEW</span>.id;
+
+<span class="kw">DELETE FROM</span> orders <span class="kw">WHERE</span> status = <span class="str">'cancelled'</span> <span class="kw">RETURNING OLD.*</span>;
+
+<span class="kw">MERGE INTO</span> inventory i <span class="kw">USING</span> shipment s <span class="kw">ON</span> i.sku = s.sku
+<span class="kw">WHEN MATCHED THEN UPDATE SET</span> qty = i.qty + s.qty
+<span class="kw">WHEN NOT MATCHED THEN INSERT</span> (sku, qty) <span class="kw">VALUES</span> (s.sku, s.qty)
+<span class="kw">RETURNING</span> <span class="fn">merge_action</span>(), <span class="kw">NEW</span>.sku, <span class="kw">NEW</span>.qty;</pre>
+          </div>
+        </div>
+        <div id="pg18-skipscan" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            B-tree Skip Scan</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE INDEX</span> idx_dept_salary <span class="kw">ON</span> employees(department, salary);
+<span class="cm">-- PG 18 skip scan: uses index even WITHOUT condition on 'department'</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees <span class="kw">WHERE</span> salary > <span class="num">100000</span>;
+<span class="kw">SET</span> enable_skipscan = <span class="kw">on</span>;   <span class="cm">-- default in PG 18</span>
+<span class="kw">SET</span> enable_skipscan = <span class="kw">off</span>;  <span class="cm">-- disable for testing</span></pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ QUERIES ═══ -->
+      <section class="section reveal" id="queries">
+        <div class="section-header">
+          <div class="section-icon icon-orange">🔍</div>
+          <h2>Queries</h2>
+        </div>
+        <div id="select">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            SELECT Fundamentals</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">SELECT</span> first_name, last_name, email,
+  <span class="fn">EXTRACT</span>(<span class="type">YEAR FROM</span> created_at) <span class="kw">AS</span> signup_year
+<span class="kw">FROM</span> users
+<span class="kw">WHERE</span> active = <span class="num">TRUE</span> <span class="kw">AND</span> created_at >= <span class="str">'2023-01-01'</span>
+<span class="kw">ORDER BY</span> last_name <span class="kw">ASC</span>, first_name <span class="kw">ASC</span>
+<span class="kw">LIMIT</span> <span class="num">20</span> <span class="kw">OFFSET</span> <span class="num">0</span>;</pre>
+          </div>
+        </div>
+        <div id="joins" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            JOINs</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- INNER JOIN</span>
+<span class="kw">SELECT</span> o.id, u.email, o.total <span class="kw">FROM</span> orders o
+<span class="kw">INNER JOIN</span> users u <span class="kw">ON</span> o.user_id = u.id;
+
+<span class="cm">-- LEFT JOIN</span>
+<span class="kw">SELECT</span> u.email, <span class="fn">COUNT</span>(o.id) <span class="kw">AS</span> order_count
+<span class="kw">FROM</span> users u <span class="kw">LEFT JOIN</span> orders o <span class="kw">ON</span> o.user_id = u.id
+<span class="kw">GROUP BY</span> u.email;
+
+<span class="cm">-- FULL OUTER JOIN with COALESCE</span>
+<span class="kw">SELECT</span> <span class="fn">COALESCE</span>(a.name, b.name) <span class="kw">AS</span> name,
+  a.value <span class="kw">AS</span> left_val, b.value <span class="kw">AS</span> right_val
+<span class="kw">FROM</span> table_a a <span class="kw">FULL OUTER JOIN</span> table_b b <span class="kw">ON</span> a.id = b.id;</pre>
+          </div>
+        </div>
+        <div id="cte" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Common Table Expressions (CTEs)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- Recursive CTE</span>
+<span class="kw">WITH RECURSIVE</span> seq(n) <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="num">1</span>
+  <span class="kw">UNION ALL</span>
+  <span class="kw">SELECT</span> n + <span class="num">1</span> <span class="kw">FROM</span> seq <span class="kw">WHERE</span> n < <span class="num">10</span>
+) <span class="kw">SELECT</span> * <span class="kw">FROM</span> seq;
+
+<span class="cm">-- Multi-step CTE pipeline</span>
+<span class="kw">WITH</span>
+  active_users <span class="kw">AS</span> (<span class="kw">SELECT</span> id, email <span class="kw">FROM</span> users <span class="kw">WHERE</span> active = <span class="num">TRUE</span>),
+  top_spenders <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> user_id, <span class="fn">SUM</span>(amount) <span class="kw">AS</span> total <span class="kw">FROM</span> payments
+    <span class="kw">GROUP BY</span> user_id <span class="kw">HAVING</span> <span class="fn">SUM</span>(amount) > <span class="num">1000</span>)
+<span class="kw">SELECT</span> au.email, ts.total <span class="kw">FROM</span> active_users au
+<span class="kw">JOIN</span> top_spenders ts <span class="kw">ON</span> au.id = ts.user_id <span class="kw">ORDER BY</span> ts.total <span class="kw">DESC</span>;</pre>
+          </div>
+        </div>
+        <div id="window" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Window Functions</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">SELECT</span> name, department, salary,
+  <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> department <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> dept_rank,
+  <span class="fn">SUM</span>(salary) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> department) <span class="kw">AS</span> dept_total,
+  <span class="fn">LAG</span>(salary, <span class="num">1</span>) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> department <span class="kw">ORDER BY</span> salary) <span class="kw">AS</span> prev_salary,
+  <span class="fn">PERCENT_RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> salary) <span class="kw">AS</span> pct_rank
+<span class="kw">FROM</span> employees;</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ FUNCTIONS ═══ -->
+      <section class="section reveal" id="functions">
+        <div class="section-header">
+          <div class="section-icon icon-purple">⚡</div>
+          <h2>Built-in Functions</h2>
+        </div>
+        <div id="string-fns">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            String Functions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Function</th>
+                  <th>Example</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>length(s)</code></td>
+                  <td><code>length('hello')</code></td>
+                  <td><code>5</code></td>
+                </tr>
+                <tr>
+                  <td><code>upper(s)</code></td>
+                  <td><code>upper('hello')</code></td>
+                  <td><code>HELLO</code></td>
+                </tr>
+                <tr>
+                  <td><code>lower(s)</code></td>
+                  <td><code>lower('WORLD')</code></td>
+                  <td><code>world</code></td>
+                </tr>
+                <tr>
+                  <td><code>trim(s)</code></td>
+                  <td><code>trim('  hi  ')</code></td>
+                  <td><code>hi</code></td>
+                </tr>
+                <tr>
+                  <td><code>substring(s, start, len)</code></td>
+                  <td><code>substring('abcdef', 2, 3)</code></td>
+                  <td><code>bcd</code></td>
+                </tr>
+                <tr>
+                  <td><code>concat(s1, s2, ...)</code></td>
+                  <td><code>concat('foo', 'bar')</code></td>
+                  <td><code>foobar</code></td>
+                </tr>
+                <tr>
+                  <td><code>replace(s, from, to)</code></td>
+                  <td><code>replace('abc','b','X')</code></td>
+                  <td><code>aXc</code></td>
+                </tr>
+                <tr>
+                  <td><code>split_part(s, delim, n)</code></td>
+                  <td><code>split_part('a,b,c',',',2)</code></td>
+                  <td><code>b</code></td>
+                </tr>
+                <tr>
+                  <td><code>regexp_match(s, pattern)</code></td>
+                  <td><code>regexp_match('foo123', '\d+')</code></td>
+                  <td><code>{123}</code></td>
+                </tr>
+                <tr>
+                  <td><code>format(fmt, ...)</code></td>
+                  <td><code>format('Hello %s!', 'World')</code></td>
+                  <td><code>Hello World!</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="math-fns" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Math Functions</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">SELECT</span>
+  <span class="fn">abs</span>(-<span class="num">42</span>),  <span class="fn">ceil</span>(<span class="num">4.2</span>),  <span class="fn">floor</span>(<span class="num">4.9</span>),
+  <span class="fn">round</span>(<span class="num">4.567</span>, <span class="num">2</span>),  <span class="fn">sqrt</span>(<span class="num">144</span>),  <span class="fn">power</span>(<span class="num">2</span>, <span class="num">10</span>),
+  <span class="fn">mod</span>(<span class="num">17</span>, <span class="num">5</span>),  <span class="fn">random</span>(),  <span class="fn">trunc</span>(<span class="num">4.789</span>),
+  <span class="fn">log</span>(<span class="num">100</span>),  <span class="fn">ln</span>(<span class="num">2.71828</span>);</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ JSON ═══ -->
+      <section class="section reveal" id="json">
+        <div class="section-header">
+          <div class="section-icon icon-teal">{ }</div>
+          <h2>JSON & JSONB</h2>
+        </div>
+        <p class="prose">PostgreSQL has first-class support for JSON data. <strong>JSONB</strong> stores data in a
+          decomposed binary format that is slightly slower to input but significantly faster to query. JSONB also
+          supports GIN indexing.</p>
+        <div id="json-fns">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE TABLE</span> events (
+  id      <span class="type">BIGSERIAL PRIMARY KEY</span>,
+  payload <span class="type">JSONB NOT NULL</span>
+);
+<span class="kw">INSERT INTO</span> events (payload) <span class="kw">VALUES</span>
+  (<span class="str">'{"type":"click","user":{"id":42,"name":"Alice"},"ts":1700000000}'</span>);
+
+<span class="cm">-- Operators: -> returns JSON, ->> returns text</span>
+<span class="kw">SELECT</span>
+  payload ->> <span class="str">'type'</span> <span class="kw">AS</span> event_type,
+  payload -> <span class="str">'user'</span> ->> <span class="str">'name'</span> <span class="kw">AS</span> user_name,
+  (payload ->> <span class="str">'ts'</span>)::<span class="type">BIGINT</span> <span class="kw">AS</span> timestamp
+<span class="kw">FROM</span> events;
+
+<span class="cm">-- Containment operator @></span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> events
+<span class="kw">WHERE</span> payload @> <span class="str">'{"user":{"id":42}}'</span>;
+
+<span class="cm">-- GIN index for fast JSONB querying</span>
+<span class="kw">CREATE INDEX</span> idx_events_payload <span class="kw">ON</span> events <span class="kw">USING</span> gin(payload);</pre>
+          </div>
+        </div>
+        <div class="card-grid" style="margin-top:20px">
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">Operator</div>
+            <h3>-> and ->></h3>
+            <p><code class="inline-code">-></code> returns JSON child; <code class="inline-code">->></code> returns
+              text.</p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">Operator</div>
+            <h3>@> Containment</h3>
+            <p>Tests whether left JSONB contains right JSONB. Works with GIN indexes.</p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">Function</div>
+            <h3>jsonb_path_query</h3>
+            <p>SQL/JSON path language: <code class="inline-code">jsonb_path_query(doc, '$.users[*].name')</code></p>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ INDEXES ═══ -->
+      <section class="section reveal" id="index-types">
+        <div class="section-header">
+          <div class="section-icon icon-yellow">⚡</div>
+          <h2>Indexes</h2>
+        </div>
+        <p class="prose">Indexes are critical for query performance. PostgreSQL supports multiple index types, each
+          optimized for different workloads.</p>
+        <div class="card-grid" style="margin-bottom:24px">
+          <div class="card" style="--card-accent:#f59e0b">
+            <div class="card-tag tag-orange">Default</div>
+            <h3>B-Tree</h3>
+            <p>Best for equality and range queries. Works on any sortable type.</p>
+          </div>
+          <div class="card" style="--card-accent:#f59e0b">
+            <div class="card-tag tag-orange">Full Text</div>
+            <h3>GIN</h3>
+            <p>Generalized Inverted Index. Ideal for arrays, JSONB, and full-text search.</p>
+          </div>
+          <div class="card" style="--card-accent:#f59e0b">
+            <div class="card-tag tag-orange">Geometry</div>
+            <h3>GiST</h3>
+            <p>Generalized Search Tree. Used for geometric data and nearest-neighbor searches.</p>
+          </div>
+          <div class="card" style="--card-accent:#f59e0b">
+            <div class="card-tag tag-orange">Bloom</div>
+            <h3>BRIN</h3>
+            <p>Block Range INdex. Very small footprint for naturally ordered large tables.</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+            </div><span class="code-lang">sql</span>
+          </div>
+          <pre><span class="kw">CREATE INDEX</span> idx_users_email <span class="kw">ON</span> users(email);
+<span class="kw">CREATE INDEX</span> idx_orders_user_date <span class="kw">ON</span> orders(user_id, created_at <span class="kw">DESC</span>);
+<span class="kw">CREATE INDEX</span> idx_active_users <span class="kw">ON</span> users(email) <span class="kw">WHERE</span> active = <span class="num">TRUE</span>;
+<span class="kw">CREATE UNIQUE INDEX</span> idx_users_email_unique <span class="kw">ON</span> users(email);
+<span class="kw">CREATE INDEX</span> idx_lower_email <span class="kw">ON</span> users(<span class="fn">lower</span>(email));
+<span class="kw">CREATE INDEX</span> idx_fts <span class="kw">ON</span> articles <span class="kw">USING</span> gin(
+  <span class="fn">to_tsvector</span>(<span class="str">'english'</span>, title || <span class="str">' '</span> || body));
+<span class="kw">REINDEX INDEX CONCURRENTLY</span> idx_users_email;</pre>
+        </div>
+        <div class="callout callout-warn"><span class="callout-icon">⚠️</span><span>Use <code
+              class="inline-code">EXPLAIN ANALYZE</code> to verify an index is actually being used. Too many indexes can
+            slow down INSERT/UPDATE/DELETE operations.</span></div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ DDL ═══ -->
+      <section class="section reveal" id="data-definition">
+        <div class="section-header">
+          <div class="section-icon icon-blue">🏗️</div>
+          <h2>Data Definition (DDL)</h2>
+        </div>
+        <div id="ddl-tables">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Tables — CREATE, ALTER, DROP</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE TABLE</span> orders (
+  id         <span class="type">BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  user_id    <span class="type">INT NOT NULL REFERENCES</span> users(id) <span class="kw">ON DELETE CASCADE</span>,
+  status     <span class="type">TEXT NOT NULL DEFAULT</span> <span class="str">'pending'</span>,
+  total      <span class="type">NUMERIC(12,2) CHECK</span> (total >= <span class="num">0</span>),
+  created_at <span class="type">TIMESTAMPTZ NOT NULL DEFAULT now()</span>
+);
+<span class="kw">ALTER TABLE</span> orders <span class="kw">ADD COLUMN</span> notes <span class="type">TEXT</span>;
+<span class="kw">ALTER TABLE</span> orders <span class="kw">RENAME COLUMN</span> notes <span class="kw">TO</span> memo;
+<span class="kw">ALTER TABLE</span> orders <span class="kw">DROP COLUMN</span> memo;
+<span class="kw">DROP TABLE</span> customer_orders <span class="kw">CASCADE</span>;
+<span class="kw">TRUNCATE TABLE</span> orders <span class="kw">RESTART IDENTITY CASCADE</span>;</pre>
+          </div>
+        </div>
+        <div id="ddl-rls" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Row-Level Security (RLS)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">ALTER TABLE</span> documents <span class="kw">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">CREATE POLICY</span> doc_owner <span class="kw">ON</span> documents
+  <span class="kw">USING</span> (owner_id = <span class="fn">current_user_id</span>());
+<span class="kw">CREATE POLICY</span> admin_all <span class="kw">ON</span> documents
+  <span class="kw">TO</span> admin_role <span class="kw">USING</span> (<span class="kw">TRUE</span>);</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ DML ═══ -->
+      <section class="section reveal" id="data-manipulation">
+        <div class="section-header">
+          <div class="section-icon icon-orange">✏️</div>
+          <h2>Data Manipulation (DML)</h2>
+        </div>
+        <div id="dml-insert">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            INSERT / UPDATE / DELETE</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">INSERT INTO</span> products (name, price) <span class="kw">VALUES</span>
+  (<span class="str">'Widget A'</span>, <span class="num">9.99</span>), (<span class="str">'Widget B'</span>, <span class="num">14.99</span>);
+<span class="kw">INSERT INTO</span> users (email) <span class="kw">VALUES</span> (<span class="str">'alice@example.com'</span>) <span class="kw">RETURNING</span> id, created_at;
+
+<span class="kw">UPDATE</span> products <span class="kw">SET</span> price = price * <span class="num">1.10</span> <span class="kw">WHERE</span> category = <span class="str">'electronics'</span>;
+<span class="kw">DELETE FROM</span> sessions <span class="kw">WHERE</span> expires_at &lt; <span class="fn">now</span>();</pre>
+          </div>
+        </div>
+        <div id="dml-upsert" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            UPSERT &amp; MERGE</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- UPSERT</span>
+<span class="kw">INSERT INTO</span> product_counts (product_id, count) <span class="kw">VALUES</span> (<span class="num">42</span>, <span class="num">1</span>)
+<span class="kw">ON CONFLICT</span> (product_id) <span class="kw">DO UPDATE SET</span>
+  count = product_counts.count + <span class="kw">EXCLUDED</span>.count;
+
+<span class="cm">-- MERGE (PG 15+)</span>
+<span class="kw">MERGE INTO</span> customer_accounts ca
+<span class="kw">USING</span> new_transactions nt <span class="kw">ON</span> ca.account_id = nt.account_id
+<span class="kw">WHEN MATCHED THEN UPDATE SET</span> balance = ca.balance + nt.amount
+<span class="kw">WHEN NOT MATCHED THEN INSERT</span> (account_id, balance) <span class="kw">VALUES</span> (nt.account_id, nt.amount);
+
+<span class="cm">-- COPY bulk load</span>
+<span class="kw">COPY</span> products (name, price) <span class="kw">FROM</span> <span class="str">'/tmp/products.csv'</span>
+  <span class="kw">WITH</span> (FORMAT csv, HEADER <span class="kw">true</span>);</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ PL/pgSQL ═══ -->
+      <section class="section reveal" id="plpgsql">
+        <div class="section-header">
+          <div class="section-icon icon-orange">📜</div>
+          <h2>PL/pgSQL — Stored Functions & Procedures</h2>
+        </div>
+        <p class="prose">PL/pgSQL is PostgreSQL's built-in procedural language. <strong>Functions</strong> return values
+          and can appear in queries. <strong>Procedures</strong> (called with <code class="inline-code">CALL</code>) can
+          manage their own transactions.</p>
+        <div id="plpgsql-functions">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE OR REPLACE FUNCTION</span> calc_tax(price <span class="type">NUMERIC</span>, rate <span class="type">NUMERIC DEFAULT</span> <span class="num">0.18</span>)
+<span class="kw">RETURNS NUMERIC AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">RETURN</span> price * (<span class="num">1</span> + rate);
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql <span class="kw">IMMUTABLE</span>;
+
+<span class="cm">-- Set-returning function</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> active_orders(uid <span class="type">INT</span>)
+<span class="kw">RETURNS TABLE</span>(order_id <span class="type">INT</span>, total <span class="type">NUMERIC</span>, status <span class="type">TEXT</span>) <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">RETURN QUERY SELECT</span> id, total, status <span class="kw">FROM</span> orders
+    <span class="kw">WHERE</span> user_id = uid <span class="kw">AND</span> status != <span class="str">'cancelled'</span>;
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql;</pre>
+          </div>
+        </div>
+        <div id="plpgsql-procedures" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Stored Procedures</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE OR REPLACE PROCEDURE</span> transfer_funds(
+  from_id <span class="type">INT</span>, to_id <span class="type">INT</span>, amount <span class="type">NUMERIC</span>
+) <span class="kw">LANGUAGE</span> plpgsql <span class="kw">AS</span> $$
+<span class="kw">DECLARE</span> bal <span class="type">NUMERIC</span>;
+<span class="kw">BEGIN</span>
+  <span class="kw">SELECT</span> balance <span class="kw">INTO</span> bal <span class="kw">FROM</span> accounts <span class="kw">WHERE</span> id = from_id <span class="kw">FOR UPDATE</span>;
+  <span class="kw">IF</span> bal &lt; amount <span class="kw">THEN</span>
+    <span class="kw">RAISE EXCEPTION</span> <span class="str">'Insufficient funds'</span>;
+  <span class="kw">END IF</span>;
+  <span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance - amount <span class="kw">WHERE</span> id = from_id;
+  <span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance + amount <span class="kw">WHERE</span> id = to_id;
+  <span class="kw">COMMIT</span>;
+<span class="kw">END</span>;
+$$;
+<span class="kw">CALL</span> <span class="fn">transfer_funds</span>(<span class="num">101</span>, <span class="num">202</span>, <span class="num">500.00</span>);</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ TRIGGERS ═══ -->
+      <section class="section reveal" id="triggers">
+        <div class="section-header">
+          <div class="section-icon icon-blue">⚡</div>
+          <h2>Triggers</h2>
+        </div>
+        <p class="prose">Triggers automatically execute a function in response to INSERT, UPDATE, DELETE, or TRUNCATE.
+          They fire BEFORE or AFTER the event, at either row or statement level.</p>
+        <div id="trigger-basics">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="cm">-- Auto-set updated_at</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> set_updated_at()
+<span class="kw">RETURNS TRIGGER AS</span> $$
+<span class="kw">BEGIN</span>
+  NEW.updated_at := <span class="fn">now</span>();
+  <span class="kw">RETURN NEW</span>;
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="kw">CREATE TRIGGER</span> trg_updated_at
+  <span class="kw">BEFORE INSERT OR UPDATE ON</span> users
+  <span class="kw">FOR EACH ROW EXECUTE FUNCTION</span> <span class="fn">set_updated_at</span>();
+
+<span class="cm">-- Audit log trigger</span>
+<span class="kw">CREATE OR REPLACE FUNCTION</span> audit_changes() <span class="kw">RETURNS TRIGGER AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">INSERT INTO</span> audit_log(table_name, operation, old_data, new_data)
+  <span class="kw">VALUES</span>(TG_TABLE_NAME, TG_OP,
+    <span class="kw">CASE WHEN</span> TG_OP != <span class="str">'INSERT'</span> <span class="kw">THEN</span> <span class="fn">row_to_json</span>(<span class="kw">OLD</span>) <span class="kw">END</span>,
+    <span class="kw">CASE WHEN</span> TG_OP != <span class="str">'DELETE'</span> <span class="kw">THEN</span> <span class="fn">row_to_json</span>(<span class="kw">NEW</span>) <span class="kw">END</span>);
+  <span class="kw">RETURN COALESCE</span>(<span class="kw">NEW</span>, <span class="kw">OLD</span>);
+<span class="kw">END</span>;
+$$ <span class="kw">LANGUAGE</span> plpgsql;
+
+<span class="cm">-- Conditional trigger</span>
+<span class="kw">CREATE TRIGGER</span> trg_price_change
+  <span class="kw">AFTER UPDATE OF</span> price <span class="kw">ON</span> products
+  <span class="kw">FOR EACH ROW WHEN</span> (<span class="kw">OLD</span>.price IS DISTINCT FROM <span class="kw">NEW</span>.price)
+  <span class="kw">EXECUTE FUNCTION</span> <span class="fn">notify_price_change</span>();</pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ CONCURRENCY ═══ -->
+      <section class="section reveal" id="concurrency">
+        <div class="section-header">
+          <div class="section-icon icon-yellow">🔒</div>
+          <h2>Concurrency Control</h2>
+        </div>
+        <p class="prose">PostgreSQL uses <strong>MVCC</strong> — each transaction sees a consistent snapshot. Reading
+          never blocks writing and writing never blocks reading.</p>
+        <div id="transactions">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">BEGIN</span>;
+  <span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance - <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;
+  <span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance + <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">2</span>;
+<span class="kw">COMMIT</span>;
+
+<span class="cm">-- Skip locked rows (queue pattern)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> job_queue <span class="kw">WHERE</span> status = <span class="str">'pending'</span>
+<span class="kw">ORDER BY</span> created_at <span class="kw">LIMIT</span> <span class="num">1</span> <span class="kw">FOR UPDATE SKIP LOCKED</span>;
+
+<span class="cm">-- Advisory locks</span>
+<span class="kw">SELECT</span> <span class="fn">pg_advisory_lock</span>(<span class="num">12345</span>);
+<span class="kw">SELECT</span> <span class="fn">pg_try_advisory_lock</span>(<span class="num">12345</span>);
+<span class="kw">SELECT</span> <span class="fn">pg_advisory_unlock</span>(<span class="num">12345</span>);</pre>
+          </div>
+        </div>
+        <div id="isolation" style="margin-top:24px">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Dirty Read</th>
+                  <th>Non-repeatable</th>
+                  <th>Phantom</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>READ COMMITTED</code></td>
+                  <td>❌</td>
+                  <td>✅</td>
+                  <td>✅</td>
+                  <td>Default level</td>
+                </tr>
+                <tr>
+                  <td><code>REPEATABLE READ</code></td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>❌ (PG)</td>
+                  <td>Snapshot at txn start</td>
+                </tr>
+                <tr>
+                  <td><code>SERIALIZABLE</code></td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>Uses SSI; may raise errors</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ PARTITIONING ═══ -->
+      <section class="section reveal" id="partitioning">
+        <div class="section-header">
+          <div class="section-icon icon-purple">🗂️</div>
+          <h2>Table Partitioning</h2>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+            </div><span class="code-lang">sql</span>
+          </div>
+          <pre><span class="cm">-- Range partitioning</span>
+<span class="kw">CREATE TABLE</span> measurement (
+  city_id <span class="type">INT</span>, logdate <span class="type">DATE NOT NULL</span>, peaktemp <span class="type">INT</span>
+) <span class="kw">PARTITION BY RANGE</span> (logdate);
+
+<span class="kw">CREATE TABLE</span> m_2024m01 <span class="kw">PARTITION OF</span> measurement
+  <span class="kw">FOR VALUES FROM</span> (<span class="str">'2024-01-01'</span>) <span class="kw">TO</span> (<span class="str">'2024-02-01'</span>);
+
+<span class="cm">-- List partitioning</span>
+<span class="kw">CREATE TABLE</span> orders (id <span class="type">BIGSERIAL</span>, region <span class="type">TEXT</span>, amount <span class="type">NUMERIC</span>)
+  <span class="kw">PARTITION BY LIST</span> (region);
+<span class="kw">CREATE TABLE</span> orders_us <span class="kw">PARTITION OF</span> orders <span class="kw">FOR VALUES IN</span> (<span class="str">'US'</span>, <span class="str">'CA'</span>);
+
+<span class="cm">-- Hash partitioning</span>
+<span class="kw">CREATE TABLE</span> users (id <span class="type">BIGSERIAL</span>, email <span class="type">TEXT</span>) <span class="kw">PARTITION BY HASH</span> (id);
+<span class="kw">CREATE TABLE</span> users_p0 <span class="kw">PARTITION OF</span> users
+  <span class="kw">FOR VALUES WITH</span> (MODULUS <span class="num">4</span>, REMAINDER <span class="num">0</span>);</pre>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ VIEWS ═══ -->
+      <section class="section reveal" id="views">
+        <div class="section-header">
+          <div class="section-icon icon-green">👁️</div>
+          <h2>Views & Materialized Views</h2>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+            </div><span class="code-lang">sql</span>
+          </div>
+          <pre><span class="kw">CREATE VIEW</span> active_users <span class="kw">AS</span>
+  <span class="kw">SELECT</span> id, email, name <span class="kw">FROM</span> users <span class="kw">WHERE</span> active = <span class="kw">TRUE</span>;
+
+<span class="cm">-- Materialized view (cached results)</span>
+<span class="kw">CREATE MATERIALIZED VIEW</span> sales_summary <span class="kw">AS</span>
+  <span class="kw">SELECT</span> DATE_TRUNC(<span class="str">'month'</span>, created_at) <span class="kw">AS</span> month,
+    <span class="fn">SUM</span>(amount) <span class="kw">AS</span> total, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> cnt
+  <span class="kw">FROM</span> orders <span class="kw">GROUP BY</span> <span class="num">1</span>;
+
+<span class="kw">CREATE UNIQUE INDEX</span> ON sales_summary (month);
+<span class="kw">REFRESH MATERIALIZED VIEW CONCURRENTLY</span> sales_summary;</pre>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ REPLICATION ═══ -->
+      <div class="divider"></div>
+      <section class="section reveal" id="streaming-replication">
+        <div class="section-header">
+          <div class="section-icon icon-blue">🔄</div>
+          <h2>Replication & High Availability</h2>
+        </div>
+        <p class="prose">PostgreSQL provides two primary types of replication to ensure data redundancy, high
+          availability, and load balancing across multiple servers.</p>
+
+        <div id="replication-overview">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            Replication Types</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Physical (Streaming)</th>
+                  <th>Logical</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Granularity</td>
+                  <td>Entire Cluster</td>
+                  <td>Individual Tables/DBs</td>
+                </tr>
+                <tr>
+                  <td>Standby State</td>
+                  <td>Read-Only (Hot Standby)</td>
+                  <td>Read-Write allowed</td>
+                </tr>
+                <tr>
+                  <td>PG Version</td>
+                  <td>Must be same</td>
+                  <td>Can be different</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="physical-replication" style="margin-top:32px">
+          <h4 style="color:var(--accent); margin-bottom:12px;">1. Physical (Streaming) Replication</h4>
+          <p class="prose">This method sends WAL (Write Ahead Log) records from the primary to the standby. The standby
+            is a bit-for-bit exact copy of the primary.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">primary: postgresql.conf</span></div>
+            <pre><code><span class="cm">-- Enable streaming replication</span>
+wal_level = replica
+max_wal_senders = 10
+hot_standby = on</code></pre>
+          </div>
+          <div class="code-block" style="margin-top:10px">
+            <div class="code-header"><span class="code-lang">standby: bash</span></div>
+            <pre><code><span class="cm">-- Clone primary to standby data directory</span>
+pg_basebackup -h primary_ip -D /var/lib/postgresql/data -U replicator -P -R</code></pre>
+          </div>
+        </div>
+
+        <div id="logical-replication" style="margin-top:32px">
+          <h4 style="color:var(--accent2); margin-bottom:12px;">2. Logical Replication</h4>
+          <p class="prose">Uses a "Publish and Subscribe" model. It allows you to replicate specific tables and even
+            transform data during replication.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">publisher (Primary)</span></div>
+            <pre><code><span class="kw">CREATE PUBLICATION</span> my_pub <span class="kw">FOR TABLE</span> orders, products;</code></pre>
+          </div>
+          <div class="code-block" style="margin-top:10px">
+            <div class="code-header"><span class="code-lang">subscriber (Standby)</span></div>
+            <pre><code><span class="kw">CREATE SUBSCRIPTION</span> my_sub 
+  <span class="kw">CONNECTION</span> <span class="str">'host=primary_ip dbname=mydb user=replicator'</span> 
+  <span class="kw">PUBLICATION</span> my_pub;</code></pre>
+          </div>
+        </div>
+
+        <div id="replication-slots" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            Monitoring Status</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">sql</span></div>
+            <pre><code><span class="cm">-- Check replication lag and status</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> pg_stat_replication;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> pg_stat_subscription;</code></pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+      <section class="section reveal" id="wal-pitr">
+        <div class="section-header">
+          <div class="section-icon icon-red">📜</div>
+          <h2>Write Ahead Log (WAL) & PITR</h2>
+        </div>
+        <p class="prose">The Write Ahead Log (WAL) is the backbone of PostgreSQL data integrity. It ensures that no data
+          is lost in the event of a crash by logging changes before they are written to the actual data files.</p>
+
+        <div id="wal-concept">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            What is WAL?</h3>
+          <p class="prose">When a transaction occurs, Postgres first writes the change to a WAL file in the
+            <code>pg_wal</code> directory. If the server crashes, Postgres replays these logs upon restart to restore
+            the database to a consistent state.
+          </p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">postgresql.conf</span></div>
+            <pre><code>wal_level = replica       <span class="cm"># Required for archiving/PITR</span>
+archive_mode = on         <span class="cm"># Enables WAL archiving</span>
+archive_command = 'cp %p /mnt/server/archive/%f'</code></pre>
+          </div>
+        </div>
+
+        <div id="pitr-guide" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            Point-in-Time Recovery (PITR)</h3>
+          <p class="prose">PITR allows you to restore your database to a specific moment in the past (e.g., "restore to
+            10:15 AM yesterday"). This requires a full physical backup plus a continuous stream of WAL archives.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">postgresql.conf (Recovery Setup)</span></div>
+            <pre><code>restore_command = 'cp /mnt/server/archive/%f %p'
+recovery_target_time = '2023-10-27 12:00:00'
+recovery_target_action = 'promote'</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="section reveal" id="backups">
+        <div class="section-header">
+          <div class="section-icon icon-orange">💾</div>
+          <h2>Database Backups</h2>
+        </div>
+
+        <div id="logical-backups">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            1. Logical Backups (pg_dump)</h3>
+          <p class="prose">Creates a script of SQL commands to recreate the database. Best for smaller databases or
+            moving between major versions.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">bash</span></div>
+            <pre><code><span class="cm"># Backup a single database</span>
+pg_dump mydb > backup.sql
+
+<span class="cm"># Backup the entire cluster (roles, globals)</span>
+pg_dumpall > full_cluster.sql</code></pre>
+          </div>
+        </div>
+
+        <div id="physical-backups" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            2. Physical Backups (pg_basebackup)</h3>
+          <p class="prose">Creates a bit-for-bit copy of the database files. This is significantly faster for large
+            databases and is the foundation for Replication and PITR.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">bash</span></div>
+            <pre><code><span class="cm"># Create a physical base backup</span>
+pg_basebackup -h localhost -D /path/to/backup -Ft -z -P</code></pre>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ MAINTENANCE ═══ -->
+      <section class="section reveal" id="maintenance">
+        <div class="section-header">
+          <div class="section-icon icon-teal">🧹</div>
+          <h2>Database Maintenance</h2>
+        </div>
+        <p class="prose">Maintenance in PostgreSQL is essential for reclaiming space, updating statistics, and
+          preventing transaction ID wraparound. Proper management ensures the database remains fast and healthy over
+          time.</p>
+
+        <div id="vacuum">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            VACUUM: Reclaiming Space</h3>
+          <p class="prose">PostgreSQL uses MVCC (Multi-Version Concurrency Control). When a row is deleted or updated,
+            the old version remains on disk as a "dead tuple." <code>VACUUM</code> marks this space as reusable.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div>
+              <span class="code-lang">sql</span>
+            </div>
+            <pre><code><span class="cm">-- Standard vacuum: reclaims space for reuse (doesn't lock table)</span>
+<span class="kw">VACUUM</span> users;
+
+<span class="cm">-- Full vacuum: shrinks file on disk (requires ACCESS EXCLUSIVE lock)</span>
+<span class="kw">VACUUM FULL</span> users;
+
+<span class="cm">-- Vacuum with Analyze</span>
+<span class="kw">VACUUM ANALYZE</span> users;</code></pre>
+          </div>
+        </div>
+
+        <div id="autovacuum" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            Autovacuum</h3>
+          <p class="prose">The <code>autovacuum</code> daemon automates the execution of VACUUM and ANALYZE commands. It
+            triggers based on the number of inserted, updated, or deleted tuples.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">postgresql.conf</span></div>
+            <pre><code>autovacuum = on
+autovacuum_vacuum_threshold = 50
+autovacuum_vacuum_scale_factor = 0.2 <span class="cm">-- trigger at 20% bloat</span>
+autovacuum_max_workers = 3</code></pre>
+          </div>
+        </div>
+
+        <div id="analyze" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            ANALYZE &amp; Statistics</h3>
+          <p class="prose">The query planner needs accurate statistics to choose the best execution plan.
+            <code>ANALYZE</code> collects data about the distribution of values in each column.
+          </p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">sql</span></div>
+            <pre><code><span class="kw">ANALYZE</span> orders;
+<span class="cm">-- Check when statistics were last gathered</span>
+<span class="kw">SELECT</span> relname, last_analyze, last_autoanalyze 
+<span class="kw">FROM</span> pg_stat_user_tables;</code></pre>
+          </div>
+        </div>
+
+        <div id="bloat" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin:24px 0 16px;color:var(--text);font-size:1.1rem">
+            Bloat Management</h3>
+          <p class="prose">Table or index "bloat" occurs when dead tuples are not reclaimed quickly enough, causing
+            files to grow excessively. Managing bloat is critical for performance.</p>
+          <div class="card-grid">
+            <div class="card" style="--card-accent: var(--accent2)">
+              <h4>Monitoring Bloat</h4>
+              <p class="prose" style="font-size: 0.9rem;">Use the <code>pgstattuple</code> extension to find the exact
+                percentage of dead space in a table.</p>
+              <div class="code-block">
+                <pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> pgstattuple(<span class="str">'my_table'</span>);</code></pre>
+              </div>
+            </div>
+            <div class="card" style="--card-accent: var(--accent3)">
+              <h4>Fixing Bloat</h4>
+              <p class="prose" style="font-size: 0.9rem;">If <code>VACUUM FULL</code> is too disruptive, use tools like
+                <code>pg_repack</code> to rebuild tables online without locks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ MONITORING ═══ -->
+      <section class="section reveal" id="monitoring">
+        <div class="section-header">
+          <div class="section-icon icon-teal">📊</div>
+          <h2>Monitoring</h2>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+            </div><span class="code-lang">sql</span>
+          </div>
+          <pre><span class="cm">-- Active sessions</span>
+<span class="kw">SELECT</span> pid, usename, state, <span class="fn">now</span>() - query_start <span class="kw">AS</span> duration, query
+<span class="kw">FROM</span> pg_stat_activity <span class="kw">WHERE</span> state != <span class="str">'idle'</span> <span class="kw">ORDER BY</span> duration <span class="kw">DESC</span>;
+
+<span class="cm">-- Top slow queries (pg_stat_statements)</span>
+<span class="kw">SELECT</span> query, calls, mean_exec_time, total_exec_time
+<span class="kw">FROM</span> pg_stat_statements <span class="kw">ORDER BY</span> mean_exec_time <span class="kw">DESC LIMIT</span> <span class="num">10</span>;
+
+<span class="cm">-- Terminate / cancel</span>
+<span class="kw">SELECT</span> <span class="fn">pg_terminate_backend</span>(<span class="num">1234</span>);
+<span class="kw">SELECT</span> <span class="fn">pg_cancel_backend</span>(<span class="num">1234</span>);</pre>
+        </div>
+        <div id="monitoring-views" style="margin-top:24px">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>View</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>pg_stat_activity</code></td>
+                  <td>Live sessions, queries, waits</td>
+                </tr>
+                <tr>
+                  <td><code>pg_stat_user_tables</code></td>
+                  <td>Table scans, inserts, dead tuples</td>
+                </tr>
+                <tr>
+                  <td><code>pg_stat_user_indexes</code></td>
+                  <td>Index usage frequency</td>
+                </tr>
+                <tr>
+                  <td><code>pg_stat_statements</code></td>
+                  <td>Slow query analysis (extension)</td>
+                </tr>
+                <tr>
+                  <td><code>pg_locks</code></td>
+                  <td>Current lock holders and waiters</td>
+                </tr>
+                <tr>
+                  <td><code>pg_stat_replication</code></td>
+                  <td>Replication lag per standby</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+      <!-- ═══ ADMINISTRATION ═══ -->
+      <section class="section reveal" id="administration">
+        <div class="section-header">
+          <div class="section-icon icon-blue">🔧</div>
+          <h2>Administration</h2>
+        </div>
+        <div id="users-roles">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Users & Roles</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">sql</span>
+            </div>
+            <pre><span class="kw">CREATE ROLE</span> read_only;
+<span class="kw">GRANT CONNECT ON DATABASE</span> mydb <span class="kw">TO</span> read_only;
+<span class="kw">GRANT USAGE ON SCHEMA</span> public <span class="kw">TO</span> read_only;
+<span class="kw">GRANT SELECT ON ALL TABLES IN SCHEMA</span> public <span class="kw">TO</span> read_only;
+<span class="kw">CREATE USER</span> analyst <span class="kw">WITH</span> PASSWORD <span class="str">'pass'</span>;
+<span class="kw">GRANT</span> read_only <span class="kw">TO</span> analyst;</pre>
+          </div>
+        </div>
+        <div id="backup" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Backup & Restore</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+              </div><span class="code-lang">bash</span>
+            </div>
+            <pre><span class="cm"># Custom compressed format (recommended)</span>
+pg_dump -U postgres -Fc mydb > mydb.dump
+<span class="cm"># Parallel dump for large databases</span>
+pg_dump -U postgres -Fd -j 4 -f ./backup_dir mydb
+<span class="cm"># Restore</span>
+pg_restore -U postgres -d mydb mydb.dump</pre>
+          </div>
+        </div>
+        <div id="config" style="margin-top:32px">
+          <h3
+            style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:var(--text);font-size:1.1rem">
+            Key Configuration</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Recommended</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>shared_buffers</code></td>
+                  <td>25% of RAM</td>
+                  <td>Memory for caching data pages</td>
+                </tr>
+                <tr>
+                  <td><code>effective_cache_size</code></td>
+                  <td>75% of RAM</td>
+                  <td>Hint to planner about OS cache</td>
+                </tr>
+                <tr>
+                  <td><code>work_mem</code></td>
+                  <td>4–64 MB</td>
+                  <td>Memory per sort/hash operation</td>
+                </tr>
+                <tr>
+                  <td><code>maintenance_work_mem</code></td>
+                  <td>256 MB – 1 GB</td>
+                  <td>Memory for VACUUM, CREATE INDEX</td>
+                </tr>
+                <tr>
+                  <td><code>max_connections</code></td>
+                  <td>100–300</td>
+                  <td>Use PgBouncer for high concurrency</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <div class="divider"></div>
+
+
+      <section class="section" id="authentication">
+        <div class="section-header">
+          <div class="section-icon icon-red">🔐</div>
+          <h2>Authentication &amp; Security</h2>
+        </div>
+        <p class="prose">PostgreSQL client authentication is controlled by the <code>pg_hba.conf</code> file. Each
+          record defines who can connect, from where, and using which method.</p>
+
+        <div class="card">
+          <h3>pg_hba.conf Format</h3>
+          <pre><code># TYPE  DATABASE   USER           ADDRESS            METHOD
+local   all          all                               peer
+host    all          all          127.0.0.1/32        scram-sha-256
+hostssl all          all          0.0.0.0/0           scram-sha-256
+host    postgres     all          192.168.93.0/24     ident</code></pre>
+        </div>
+
+        <div id="auth-methods" style="margin-top:32px">
+          <h3 class="sub-heading">Authentication Methods</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Description</th>
+                  <th>Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>trust</code></td>
+                  <td>No password needed</td>
+                  <td>Local dev</td>
+                </tr>
+                <tr>
+                  <td><code>scram-sha-256</code></td>
+                  <td>Strong password auth</td>
+                  <td>Production</td>
+                </tr>
+                <tr>
+                  <td><code>peer</code></td>
+                  <td>OS user matches DB user</td>
+                  <td>Unix sockets</td>
+                </tr>
+                <tr>
+                  <td><code>oauth</code></td>
+                  <td>OAuth 2.0 (PG18)</td>
+                  <td>Cloud SSO</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="section" id="roles-privileges">
+        <div class="section-header">
+          <div class="section-icon icon-purple">👤</div>
+          <h2>Roles &amp; Privileges</h2>
+        </div>
+        <div class="card">
+          <h3>Management Commands</h3>
+          <pre><code>-- Create user with limited privileges
+CREATE ROLE app_user WITH LOGIN PASSWORD 'secure!';
+-- Grant table access
+GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA public TO app_user;
+-- Predefined monitoring role
+GRANT pg_monitor TO ops_team;</code></pre>
+        </div>
+      </section>
+
+      <!--  <div class="divider"></div>
+
+    <section class="section" id="backup-restore">
+      <div class="section-header"><div class="section-icon icon-orange">💾</div><h2>Backup &amp; Recovery</h2></div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>pg_dump</h3>
+          <p>Logical backup of a single database.</p>
+          <pre><code>pg_dump -Fc mydb > backup.dump</code></pre>
+        </div>
+        <div class="card">
+          <h3>pg_basebackup</h3>
+          <p>Physical backup for replication.</p>
+          <pre><code>pg_basebackup -D /backup -Ft -z</code></pre>
+        </div>
+      </div>
+    </section> -->
+
+      <!-- <div class="divider"></div>
+
+    <section class="section" id="server-config">
+      <div class="section-header"><div class="section-icon icon-teal">⚙️</div><h2>Server Configuration</h2></div>
+      <div class="card">
+        <h3>Memory Tuning</h3>
+        <pre><code>shared_buffers = 4GB      # 25% of RAM
+work_mem = 256MB          # Per-sort memory
+maintenance_work_mem = 1GB</code></pre>
+      </div>
+    </section> -->
+
+      <div class="divider"></div>
+
+      <section class="section" id="extensions">
+        <div class="section-header">
+          <div class="section-icon icon-green">🧩</div>
+          <h2>Essential Extensions</h2>
+        </div>
+        <div class="card-grid">
+          <div class="card" style="--card-accent:#336791">
+            <h3>pg_stat_statements</h3>
+            <p>Track execution statistics for all SQL statements. Essential for performance.</p>
+          </div>
+          <div class="card" style="--card-accent:#00ffcc">
+            <h3>pgvector</h3>
+            <p>Vector similarity search for AI/ML and embeddings.</p>
+          </div>
+          <div class="card" style="--card-accent:#7c3aed">
+            <h3>TimescaleDB</h3>
+            <p>Automatic partitioning and optimization for time-series data.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- ═══ ADMIN / ABOUT ME ═══ -->
+     <section class="section reveal" id="admin">
+  <div class="section-header">
+    <div class="section-icon icon-purple">👨‍💼</div>
+    <h2>The Admin</h2>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px; padding: 40px; border: 1px solid var(--border); background: linear-gradient(145deg, var(--surface), var(--bg));">
+    
+    <div style="display: flex; align-items: flex-start; gap: 32px; margin-bottom: 32px; flex-wrap: wrap;">
+      
+      <div style="position: relative; width: 130px; height: 130px; flex-shrink: 0;">
+        <div style="position: absolute; inset: -4px; background: linear-gradient(45deg, var(--accent), var(--accent3)); border-radius: 50%; opacity: 0.4; filter: blur(8px);"></div>
+        <img src="profile.jpeg" alt="Ganesh PT"
+          style="position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); box-shadow: var(--shadow-lg); transition: transform 0.3s ease;">
+      </div>
+
+      <div style="flex: 1; min-width: 300px;">
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;">
+          <h3 style="color: var(--text); font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin: 0;">Pudi Tirumala Ganesh</h3>
+          
+          <a href="https://in.linkedin.com/in/ptganesh" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: transform 0.2s ease; line-height: 0;">
+            <img src="follow.webp" alt="Follow on LinkedIn" style="width: 140px; height: auto; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" 
+            onmouseover="this.style.transform='scale(1.05)'" 
+            onmouseout="this.style.transform='scale(1)'">
+          </a>
+        </div>
+
+        <div style="display: inline-block; padding: 4px 12px; background: rgba(0, 212, 170, 0.1); border-radius: 20px; color: var(--accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid rgba(0, 212, 170, 0.2); margin-bottom: 16px;">
+          PostgreSQL DBA & PL/SQL Developer
+        </div>
+        
+        <p style="color: var(--text-muted); font-style: italic; margin-bottom: 20px;">"Optimizing data, empowering performance."</p>
+
+        <p class="prose" style="font-size: 1.05rem; line-height: 1.7; color: var(--text); margin-bottom: 24px;">
+          Results-driven PostgreSQL DBA & PL/SQL Developer specializing in the design, optimization, and administration of high-performance database environments. I empower organizations by architecting scalable database strategies, significantly reducing query latency, and ensuring continuous data availability through enterprise-grade high-availability solutions.
+        </p>
+      </div>
+
+      <!-- <div style="flex-shrink: 0; display: flex; justify-content: center; margin: 0 auto;">
+        <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="dark" data-type="VERTICAL" data-vanity="ptganesh" data-version="v1">
+          <a class="badge-base__link LI-simple-link" href="https://in.linkedin.com/in/ptganesh?trk=profile-badge">Pudi Tirumala Ganesh</a>
+        </div>
+      </div> -->
+    </div>
+
+    <h4 style="margin: 32px 0 16px; color: var(--accent); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em; font-weight: 700;">
+      Core Impact & Expertise:</h4>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+      <div style="background: var(--surface2); padding: 20px; border-radius: 12px; border-left: 3px solid var(--accent);">
+        <span style="font-size: 1.2rem; margin-bottom: 8px; display: block;">🚀</span>
+        <p style="font-size: 0.9rem; color: var(--text);">Reduced query execution time by **40%** for high-traffic e-commerce platforms through advanced tuning.</p>
+      </div>
+      <div style="background: var(--surface2); padding: 20px; border-radius: 12px; border-left: 3px solid var(--accent2);">
+        <span style="font-size: 1.2rem; margin-bottom: 8px; display: block;">🛡️</span>
+        <p style="font-size: 0.9rem; color: var(--text);">Ensured **99.9% uptime** by implementing enterprise-grade replication and disaster recovery strategies.</p>
+      </div>
+      <div style="background: var(--surface2); padding: 20px; border-radius: 12px; border-left: 3px solid var(--accent3);">
+        <span style="font-size: 1.2rem; margin-bottom: 8px; display: block;">🤖</span>
+        <p style="font-size: 0.9rem; color: var(--text);">Automated repetitive workflows using **PL/pgSQL**, saving over 10 manual hours weekly.</p>
+      </div>
+      <div style="background: var(--surface2); padding: 20px; border-radius: 12px; border-left: 3px solid #3b82f6;">
+        <span style="font-size: 1.2rem; margin-bottom: 8px; display: block;">📊</span>
+        <p style="font-size: 0.9rem; color: var(--text);">Achieved **100% data integrity** during massive migrations for government organizations.</p>
+      </div>
+      <div style="background: var(--surface2); padding: 20px; border-radius: 12px; border-left: 3px solid #f59e0b;">
+        <span style="font-size: 1.2rem; margin-bottom: 8px; display: block;">🛠️</span>
+        <p style="font-size: 0.9rem; color: var(--text);">Developed complex **Stored Procedures & Triggers** to enforce business logic directly at the database layer.</p>
+      </div>
+      <div style="background: var(--surface2); padding: 20px; border-radius: 12px; border-left: 3px solid #ec4899;">
+        <span style="font-size: 1.2rem; margin-bottom: 8px; display: block;">⚙️</span>
+        <p style="font-size: 0.9rem; color: var(--text);">Architected highly scalable **PL/SQL Packages** and dynamic SQL solutions for flexible data processing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <div class="divider"></div>
+      <!-- ═══ RESOURCES ═══ -->
+      <section class="section reveal" id="resources">
+        <div class="section-header">
+          <div class="section-icon icon-green">🌐</div>
+          <h2>Resources</h2>
+        </div>
+        <div class="card-grid">
+          <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer"
+            style="text-decoration:none;color:inherit">
+            <div class="card" style="--card-accent:#336791">
+              <div class="card-tag tag-blue">Official</div>
+              <h3>PostgreSQL Docs</h3>
+              <p>The official documentation — current and archived versions, comprehensive reference.</p>
+            </div>
+          </a>
+          <a href="https://sqltips.in" target="_blank" rel="noopener noreferrer"
+            style="text-decoration:none;color:inherit">
+            <div class="card" style="--card-accent:#336791">
+              <div class="card-tag tag-blue">Resources</div>
+              <h3>SQL Tips</h3>
+              <p>For more <strong>SQL and PL/SQL</strong> related topics, visit this site for comprehensive guides.</p>
+            </div>
+          </a>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">Tutorial</div>
+            <h3>PostgreSQL Tutorial</h3>
+            <p>postgresqltutorial.com — step-by-step tutorials from beginner to advanced.</p>
+          </div>
+          <div class="card" style="--card-accent:#ff6b35">
+            <div class="card-tag tag-orange">Tool</div>
+            <h3>pgAdmin</h3>
+            <p>The most popular open-source administration platform for PostgreSQL.</p>
+          </div>
+          <div class="card" style="--card-accent:#7c3aed">
+            <div class="card-tag tag-purple">Tool</div>
+            <h3>pgBouncer</h3>
+            <p>Lightweight connection pooler — essential for high-concurrency production deployments.</p>
+          </div>
+          <div class="card" style="--card-accent:#00d4aa">
+            <div class="card-tag tag-green">Extension</div>
+            <h3>PostGIS</h3>
+            <p>Adds support for geographic objects — the go-to choice for geospatial data.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div>Enhanced with <strong>PostgreSQL 18</strong> official documentation — <a
+        href="https://www.postgresql.org/docs/18/">postgresql.org/docs/18</a></div>
+    <div style="margin-top:8px;opacity:0.5">PostgreSQL is a registered trademark of the PostgreSQL Community Association
+      of Canada</div>
+  </footer>
+
+  <script>
+    // Nav scroll shadow
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Highlight active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Card hover glow effect
+    document.querySelectorAll('.card').forEach(card => {
+      const accent = getComputedStyle(card).getPropertyValue('--card-accent').trim() || '#00ffcc';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+        const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+        card.style.background = `radial-gradient(circle at ${x}% ${y}%, ${accent}10, var(--surface2) 60%)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.background = ''; });
+    });
+
+    // Mobile sidebar toggle
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebarToggle) {
+      sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+        sidebar.classList.toggle('open');
+      });
+    }
+
+    // Sidebar active link highlight
+    document.querySelectorAll('.sidebar-links a').forEach(link => {
+      link.addEventListener('click', function () {
+        document.querySelectorAll('.sidebar-links a').forEach(l => l.style.color = '');
+        this.style.color = 'var(--accent)';
+        // Auto-close on mobile
+        if (window.innerWidth <= 1024) {
+          sidebar.classList.add('collapsed');
+          sidebar.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
